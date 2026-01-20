@@ -1,0 +1,42 @@
+# .gitignore - CAPET Site
+
+# OS Files
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE/Editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Node (si utilisé à l'avenir)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build/Dist
+dist/
+build/
+*.zip
+
+# Local environment
+.env
+.env.local
+
+# Cache
+.cache/
+*.tmp
+
+# OS temp
+.Trash-*
+$RECYCLE.BIN/
+
+# Keep documentation and assets
+!.github/
+!assets/
+!.gitkeep
