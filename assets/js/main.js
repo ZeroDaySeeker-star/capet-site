@@ -16,24 +16,53 @@ document.addEventListener('DOMContentLoaded', function () {
 function initializeNavigation() {
   const hamburger = document.querySelector('.hamburger');
   const navMenu = document.querySelector('.nav-menu');
+  const overlay = document.querySelector('.mobile-menu-overlay');
+  const closeBtn = document.querySelector('.mobile-menu-close');
 
-  if (hamburger) {
+  if (hamburger && navMenu) {
     hamburger.addEventListener('click', function () {
       navMenu.classList.toggle('active');
+      if (overlay) overlay.classList.toggle('active');
     });
 
-    // Fermer le menu quand on clique sur un lien
-    const navLinks = navMenu.querySelectorAll('a');
+    // Close button handler
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        navMenu.classList.remove('active');
+        if (overlay) overlay.classList.remove('active');
+      });
+    }
+
+    // Overlay click to close
+    if (overlay) {
+      overlay.addEventListener('click', function () {
+        navMenu.classList.remove('active');
+        overlay.classList.remove('active');
+      });
+    }
+
+    // Close menu when clicking on a link
+    const navLinks = navMenu.querySelectorAll('a:not(.mobile-menu-close)');
     navLinks.forEach(link => {
       link.addEventListener('click', function () {
         navMenu.classList.remove('active');
+        if (overlay) overlay.classList.remove('active');
       });
     });
 
-    // Fermer le menu quand on clique en dehors
+    // Close menu when clicking outside
     document.addEventListener('click', function (event) {
-      if (!event.target.closest('.navbar')) {
+      if (!event.target.closest('.navbar') && !event.target.closest('.nav-menu')) {
         navMenu.classList.remove('active');
+        if (overlay) overlay.classList.remove('active');
+      }
+    });
+
+    // Close menu on escape key
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+        navMenu.classList.remove('active');
+        if (overlay) overlay.classList.remove('active');
       }
     });
   }
