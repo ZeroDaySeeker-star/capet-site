@@ -742,6 +742,36 @@ footer {
   }
 }
 
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(230, 81, 0, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(230, 81, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(230, 81, 0, 0);
+  }
+}
+
+@keyframes borderSlide {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
 .animate-fade {
   animation: fadeIn 0.6s ease-out;
 }
@@ -755,7 +785,412 @@ footer {
 }
 
 /* ========================================
-   RESPONSIVE - TABLET (768px)
+   ANIMATION UTILITY CLASSES
+   ======================================== */
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-glow {
+  animation: glow 2s infinite;
+}
+
+/* ========================================
+   LINK & TRANSITION IMPROVEMENTS
+   ======================================== */
+a {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   TEXT EFFECTS & HIERARCHY
+   ======================================== */
+.section-title h2 {
+  position: relative;
+  display: inline-block;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.section-title h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-color), transparent);
+  border-radius: 2px;
+}
+
+.section-subtitle {
+  animation: fadeIn 1s ease-out 0.1s both;
+}
+
+/* ========================================
+   CARD ENHANCEMENTS
+   ======================================== */
+.card {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.card:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+/* ========================================
+   BUTTON ENHANCEMENTS
+   ======================================== */
+.btn {
+  position: relative;
+  z-index: 1;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  border-radius: var(--radius);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+/* ========================================
+   FORM ENHANCEMENTS
+   ======================================== */
+.form-group input,
+.form-group textarea,
+.form-group select {
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(0, 35, 102, 0.3);
+}
+
+/* ========================================
+   BANNER INSCRIPTIONS OUVERTES
+   ======================================== */
+.banner-inscriptions {
+  background: linear-gradient(135deg, var(--accent-color) 0%, #d94700 100%);
+  color: white;
+  padding: 1rem 2rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(230, 81, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.banner-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.banner-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.banner-text {
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+}
+
+.banner-btn {
+  background-color: white;
+  color: var(--accent-color);
+  padding: 0.6rem 1.5rem;
+  border-radius: 20px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all var(--transition);
+  display: inline-block;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+}
+
+.banner-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+  background-color: #f5f5f5;
+}
+
+/* ========================================
+   HERO AMÉLIORÉ - OPTIMISÉ MOBILE & UX
+   ======================================== */
+.hero {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #00184a 100%);
+  color: var(--white);
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.cta-buttons .btn {
+  min-width: 200px;
+  padding: 1rem 2.5rem;
+  font-size: 1rem;
+  transition: all var(--transition);
+}
+
+/* ========================================
+   BOUTONS AMÉLIORÉS - CONTRASTE & HOVER
+   ======================================== */
+.btn-primary {
+  background-color: var(--accent-color);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(230, 81, 0, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-primary:hover::before {
+  width: 400px;
+  height: 400px;
+}
+
+.btn-primary:hover {
+  background-color: #d94700;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(230, 81, 0, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* ========================================
+   CARTES AMÉLIORÉES - HOVER SUBTIL
+   ======================================== */
+.card {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-light);
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+  transition: left var(--transition);
+}
+
+.card:hover::before {
+  left: 100%;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* ========================================
+   HIÉRARCHIE TYPOGRAPHIQUE AMÉLIORÉE
+   ======================================== */
+p {
+  line-height: 1.8;
+  color: var(--light-text);
+}
+
+.card-text {
+  line-height: 1.9;
+}
+
+/* ========================================
+   FORMULAIRE AMÉLIORÉ
+   ======================================== */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  font-size: 0.95rem;
+  letter-spacing: 0.2px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.8rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  transition: all var(--transition);
+  line-height: 1.5;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(230, 81, 0, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Icônes pour champs de formulaire */
+.form-group.with-icon input,
+.form-group.with-icon select {
+  padding-left: 2.5rem;
+}
+
+/* ========================================
+   FOOTER AMÉLIORÉ
+   ======================================== */
+footer {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 3rem 2rem 1rem;
+  margin-top: 4rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto 2rem;
+}
+
+.footer-section h3 {
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.footer-section p {
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 0.7rem;
+}
+
+.footer-section a {
+  color: rgba(255, 255, 255, 0.8);
+  transition: all var(--transition);
+}
+
+.footer-section a:hover {
+  color: var(--accent-color);
+  padding-left: 0.3rem;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+}
+
+.footer-tagline {
+  font-size: 1.1rem;
+  color: var(--accent-color);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.5px;
+}
+
+/* ========================================   RESPONSIVE - TABLET (768px)
    ======================================== */
 @media (max-width: 768px) {
   h1 {
@@ -783,8 +1218,23 @@ footer {
     display: flex;
   }
 
+  .banner-content {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .banner-text {
+    font-size: 0.95rem;
+  }
+
+  .banner-btn {
+    width: 100%;
+    text-align: center;
+  }
+
   .hero {
-    padding: 4rem 1rem;
+    padding: 3rem 1rem;
+    min-height: 350px;
   }
 
   .hero h1 {
@@ -793,6 +1243,7 @@ footer {
 
   .hero p {
     font-size: 1rem;
+    line-height: 1.7;
   }
 
   .grid-2,
@@ -807,6 +1258,13 @@ footer {
 
   .cta-buttons {
     flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .cta-buttons .btn {
+    width: 100%;
+    min-width: auto;
+    padding: 0.9rem 1.5rem;
   }
 
   .btn {
@@ -819,6 +1277,14 @@ footer {
 
   .footer-content {
     grid-template-columns: 1fr;
+  }
+
+  p {
+    line-height: 1.7;
+  }
+
+  .card-text {
+    line-height: 1.8;
   }
 }
 
@@ -861,20 +1327,88 @@ footer {
     border-bottom: 1px solid var(--border-color);
   }
 
+  .banner-inscriptions {
+    padding: 0.8rem 1rem;
+  }
+
+  .banner-content {
+    gap: 0.8rem;
+  }
+
+  .banner-icon {
+    font-size: 1.2rem;
+  }
+
+  .banner-text {
+    font-size: 0.85rem;
+  }
+
+  .banner-btn {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.85rem;
+  }
+
+  .hero {
+    padding: 2.5rem 1rem;
+    min-height: 300px;
+  }
+
   .hero h1 {
     font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+  }
+
+  .cta-buttons .btn {
+    padding: 0.8rem 1.2rem;
+    font-size: 0.9rem;
   }
 
   .section-title h2 {
     font-size: 1.5rem;
   }
 
+  .section-subtitle {
+    font-size: 0.95rem;
+  }
+
   .card {
     padding: 1.5rem;
   }
 
+  .card-icon {
+    font-size: 2.5rem;
+  }
+
+  .form-group label {
+    font-size: 0.9rem;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 0.7rem;
+    font-size: 0.95rem;
+  }
+
   section {
     padding: 1.5rem 1rem;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+
+  p {
+    line-height: 1.7;
+    font-size: 0.95rem;
+  }
+
+  .card-text {
+    font-size: 0.95rem;
   }
 }
 
